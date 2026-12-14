@@ -1,7 +1,8 @@
+import os
 """Propose agent configurations; benchmark fixed-answer tasks across models."""
 import json,sys,time,urllib.request
 def ask(model,prompt):
-    req=urllib.request.Request("http://127.0.0.1:11434/api/generate",data=json.dumps(dict(model=model,prompt=prompt,stream=False)).encode(),headers={"Content-Type":"application/json"})
+    req=urllib.request.Request(os.environ.get("OLLAMA_URL","http://127.0.0.1:11434").rstrip("/")+"/api/generate",data=json.dumps(dict(model=model,prompt=prompt,stream=False)).encode(),headers={"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=180) as r:return json.load(r)["response"]
 def main():
     models=sys.argv[1:] or ["qwen3:4b"]
