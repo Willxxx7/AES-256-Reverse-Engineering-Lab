@@ -10,7 +10,7 @@ from team import ask,ROLES
 app=FastAPI()
 @app.get("/",response_class=HTMLResponse)
 def home():
-    return """<html><title>AI Mission Control</title><body style='background:#102536;color:white;font:18px system-ui;padding:30px'><h1>Live AI Mission Control</h1><p>Local Ollama + MCP evidence. No automatic release.</p><button onclick="this.disabled=true;let s=new EventSource('/run');s.onmessage=e=>{document.querySelector('pre').textContent+=e.data+'\\n';if(JSON.parse(e.data).done)s.close()};s.onerror=()=>s.close()">Run team</button><pre style='white-space:pre-wrap'></pre></body></html>"""
+    return (ROOT/"v4/dashboard.html").read_text(encoding="utf-8")
 @app.get("/run")
 async def run():
     async def events():
