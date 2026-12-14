@@ -12,7 +12,7 @@ jobs:
         with:
           node-version: '22'
       - run: pip install -r advanced/requirements.txt
-      - run: python -m pytest advanced/test_experiments.py
+      - run: python -m pytest advanced/test_experiments.py v4/test_v4.py
       - run: npm install --no-save @playwright/test
       - run: npx playwright install --with-deps chromium
       - run: |
