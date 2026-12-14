@@ -106,3 +106,6 @@ Replace both example paths. Client configuration formats vary. Connect and inspe
 - [ ] GitHub Actions results and human review decision
 
 Never enter real secrets. This is an educational single-block AES laboratory, not production encryption. GitHub Pages cannot execute the local Python or Ollama services. See [advanced tasks](challenges/README.md) and [agent documentation](ai-agents/README.md).
+
+## 10. Advanced research modules
+Follow [advanced setup and workbook](advanced/README.md) for FastAPI, live mission control, ML/MPC, agent benchmarking and optional ML-KEM. These require additional dependencies.
